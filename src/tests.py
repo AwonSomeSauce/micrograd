@@ -30,19 +30,28 @@ def t(x):
 
 
 def test_node_used_twice():
-    x = Value(3.0); h = x * Value(2.0); out = h * h
+    x = Value(3.0)
+    h = x * Value(2.0)
+    out = h * h
     backward(out)
 
-    tx = t(3.0); th = tx * 2.0; tout = th * th
+    tx = t(3.0)
+    th = tx * 2.0
+    tout = th * th
     tout.backward()
 
     check("node used twice h * h", "x", [x], [tx])
-    
+
+
 def test_add():
-    x = Value(3.0); h = x * Value(2.0); out = h + h
+    x = Value(3.0)
+    h = x * Value(2.0)
+    out = h + h
     backward(out)
-    
-    tx = t(3.0); th = tx * 2.0; tout = th + th
+
+    tx = t(3.0)
+    th = tx * 2.0
+    tout = th + th
     tout.backward()
 
     check("node used twice h + h", "x", [x], [tx])
@@ -56,12 +65,17 @@ def test_sub():
     (ta - tb).backward()
 
     check("a - b", "ab", [a, b], [ta, tb])
-    
+
+
 def test_double_node_sub():
-    x = Value(3.0); h = x * Value(2.0); out = h - h
+    x = Value(3.0)
+    h = x * Value(2.0)
+    out = h - h
     backward(out)
-    
-    tx = t(3.0); th = tx * 2.0; tout = th - th
+
+    tx = t(3.0)
+    th = tx * 2.0
+    tout = th - th
     tout.backward()
 
     check("node used twice h - h", "x", [x], [tx])
@@ -69,10 +83,14 @@ def test_double_node_sub():
 
 def test_self_sub_plus_self():
     # h - h must not wipe out the gradient h gets from its other parent (+ h)
-    x = Value(3.0); h = x * Value(2.0); out = (h - h) + h
+    x = Value(3.0)
+    h = x * Value(2.0)
+    out = (h - h) + h
     backward(out)
 
-    tx = t(3.0); th = tx * 2.0; tout = (th - th) + th
+    tx = t(3.0)
+    th = tx * 2.0
+    tout = (th - th) + th
     tout.backward()
 
     check("(h - h) + h", "x", [x], [tx])
@@ -98,12 +116,18 @@ def test_rsub_value():
 def test_two_parents():
     # h feeds into both a and b, so its gradient must be collected from both
     # before being passed down to x
-    x = Value(3.0); h = x * Value(2.0)
-    a = h * Value(2.0); b = h * Value(3.0); out = a + b
+    x = Value(3.0)
+    h = x * Value(2.0)
+    a = h * Value(2.0)
+    b = h * Value(3.0)
+    out = a + b
     backward(out)
 
-    tx = t(3.0); th = tx * 2.0
-    ta = th * 2.0; tb = th * 3.0; tout = ta + tb
+    tx = t(3.0)
+    th = tx * 2.0
+    ta = th * 2.0
+    tb = th * 3.0
+    tout = ta + tb
     tout.backward()
 
     check("node with two parents (h*2 + h*3)", "x", [x], [tx])
@@ -112,18 +136,26 @@ def test_two_parents():
 def test_uneven_depth():
     # h is used directly by out AND inside g = h*3, so it sits at two
     # different distances from out. Both operand orders must give the same grad.
-    x = Value(3.0); h = x * Value(2.0); g = h * Value(3.0)
+    x = Value(3.0)
+    h = x * Value(2.0)
+    g = h * Value(3.0)
     backward(h + g)
 
-    tx = t(3.0); th = tx * 2.0; tg = th * 3.0
+    tx = t(3.0)
+    th = tx * 2.0
+    tg = th * 3.0
     (th + tg).backward()
 
     check("uneven depth (h + h*3)", "x", [x], [tx])
 
-    x = Value(3.0); h = x * Value(2.0); g = h * Value(3.0)
+    x = Value(3.0)
+    h = x * Value(2.0)
+    g = h * Value(3.0)
     backward(g + h)
 
-    tx = t(3.0); th = tx * 2.0; tg = th * 3.0
+    tx = t(3.0)
+    th = tx * 2.0
+    tg = th * 3.0
     (tg + th).backward()
 
     check("uneven depth (h*3 + h)", "x", [x], [tx])
@@ -151,10 +183,10 @@ def test_rdiv():
 
 def test_pow_tanh():
     x = Value(0.5)
-    backward((x ** 3).tanh())
+    backward((x**3).tanh())
 
     tx = t(0.5)
-    (tx ** 3).tanh().backward()
+    (tx**3).tanh().backward()
 
     check("tanh(x**3)", "x", [x], [tx])
 

@@ -27,7 +27,7 @@ A small neural network built on top of `Value`:
 
 ### `NN.ipynb`
 
-A simple training run to see all of this in action. It trains an MLP with 3 inputs and layers of 4, 4 and 1 neurons on four made-up examples, using mean squared error and gradient descent. After 1,000 steps at a learning rate of 0.01, the loss was down to about 0.002.
+A simple training run to see all of this in action. It trains an MLP with 3 inputs and layers of 4, 4 and 1 neurons on four made-up examples, using mean squared error and gradient descent. After 1,000 steps at a learning rate of 0.01, the loss typically ends up below 0.01. The exact number changes from run to run because the weights start at random values.
 
 ### `src/tests.py`
 

@@ -1,6 +1,7 @@
-from graphviz import Digraph
-from collections import defaultdict, deque
 import math
+from collections import defaultdict, deque
+
+from graphviz import Digraph
 
 
 class Value:
@@ -13,16 +14,17 @@ class Value:
         self.backprop = lambda: None
 
     def __add__(self, other):
+        y = other if isinstance(other, Value) else Value(other)
         out = Value(
-            self.data + other.data,
-            (self, other),
-            label=f"{self.label}+{other.label}",
+            self.data + y.data,
+            (self, y),
+            label=f"{self.label}+{y.label}",
             op="+",
         )
 
         def backprop():
             self.grad += 1.0 * out.grad
-            other.grad += 1.0 * out.grad
+            y.grad += 1.0 * out.grad
 
         out.backprop = backprop
         return out
@@ -33,16 +35,17 @@ class Value:
         return self.__add__(v)
 
     def __mul__(self, other):
+        y = other if isinstance(other, Value) else Value(other)
         out = Value(
-            self.data * other.data,
-            (self, other),
-            label=f"{self.label}･{other.label}",
+            self.data * y.data,
+            (self, y),
+            label=f"{self.label}･{y.label}",
             op="*",
         )
 
         def backprop():
-            self.grad += other.data * out.grad
-            other.grad += self.data * out.grad
+            self.grad += y.data * out.grad
+            y.grad += self.data * out.grad
 
         out.backprop = backprop
         return out

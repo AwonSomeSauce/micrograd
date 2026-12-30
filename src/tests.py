@@ -1,5 +1,7 @@
 import math
+
 import torch
+
 from src.value import Value
 
 
@@ -82,7 +84,6 @@ def test_double_node_sub():
 
 
 def test_self_sub_plus_self():
-    # h - h must not wipe out the gradient h gets from its other parent (+ h)
     x = Value(3.0)
     h = x * Value(2.0)
     out = (h - h) + h
@@ -114,8 +115,6 @@ def test_rsub_value():
 
 
 def test_two_parents():
-    # h feeds into both a and b, so its gradient must be collected from both
-    # before being passed down to x
     x = Value(3.0)
     h = x * Value(2.0)
     a = h * Value(2.0)
@@ -134,8 +133,6 @@ def test_two_parents():
 
 
 def test_uneven_depth():
-    # h is used directly by out AND inside g = h*3, so it sits at two
-    # different distances from out. Both operand orders must give the same grad.
     x = Value(3.0)
     h = x * Value(2.0)
     g = h * Value(3.0)

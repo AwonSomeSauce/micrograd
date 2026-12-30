@@ -1,5 +1,6 @@
-from src.value import Value
 import random
+
+from src.value import Value
 
 
 class Neuron:
